@@ -1,0 +1,34 @@
+# Decision model comparison
+
+## Observed quality — October fixtures
+
+Improved prompt variant, same text case definitions (32 NOUL, 24 mail eligibility, 36 house cases and 96 ranking candidates across eight queries per language).
+
+| Model | Evidence / runtime | English NOUL | Hebrew NOUL | English mail | Hebrew mail | English nDCG@5 | Hebrew nDCG@5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Tev1-4B | Oct 26, local L40S vLLM BF16 | 100% | 100% | 87.5% | 87.5% | 0.9603 | 0.9388 |
+| Liquid d1-3B | Oct 26, local L40S vLLM BF16 | 87.5% | 75% | 91.7% | 50% | 0.9404 | 0.8967 |
+| Nemotron 3.5 Decision 8B | Dec 16, NVIDIA hosted, precision/layout unknown | 100% | 100% | 95.8% | 95.8% | 0.9858 | 0.9815 |
+
+Nemotron ties Tev on yes/no, improves Hebrew mail eligibility from 21/24 to 23/24, and improves Hebrew nDCG@5 by 0.04276. English nDCG improves by 0.02554. Its category accuracy is 28/36 in both languages versus Tev's 26/36 and d1's 28/36 English and 24/36 Hebrew. The hosted checkpoint has 752/752 accepted text cases across both variants and 4/4 prefiltered searches; baseline vs improved results are preserved in the benchmark CSVs. These are small synthetic screening sets, with repeated cases. No statistical generalization is established.
+
+| Model | Developer / foundation | Oct 26 local short median E2E | Local c8 decisions/s | Historical GPU USD / million |
+|---|---|---:|---:|---:|
+| Tev1-4B | US / Qwen (China) | 50.1 ms | 65.1 | 2.01 |
+| d1-3B | US / Liquid LFM (US) | 19.5 ms | 133.2 | 0.98 |
+| Nemotron 8B | US / NVIDIA diffusion, Ministral lineage (France) | Not measured | Not measured | Not measured |
+
+The hosted prefiltered workflow took 2.63–3.57 s, including HTTP and provider overhead; it is not comparable with co-located GPU serving time. No hosted charge, local speed, model revision, precision or attention mode was recovered for the December run. Do not use its quality as proof of BF16 local quality.
+
+### Earlier October 24 A100 reference (different ranking fixture coverage)
+
+| Model | English NOUL | Hebrew NOUL | English / Hebrew nDCG@5 | A100 c8 decisions/s |
+|---|---:|---:|---:|---:|
+| Jev-Omni (Gemma 4 12B) | 100% | 100% | 0.935 / 0.915 | 28.4 (experimental adapter) |
+| Gemma 4 12B IT | 100% | 87.5% | 0.922 / 0.928 | 38.3 |
+
+These are from the earlier seven-qualifying-query evaluation, not the eight-query October 26/December replay. Jev reference quality uses the publisher classifier; the vLLM adapter failed probability parity. Do not rank its speed against L40S or combine its quality with the adapter's latency as one certified deployment.
+
+**Recommendation:** Nemotron is the leading candidate for a non-Chinese, text-only vLLM deployment based on hosted quality; d1 remains the measured speed and vision baseline. Verify the exact local checkpoint before replacing Tev. No new GPU rental was authorized or started in this documentation update.
+
+Sources: [December checkpoint](https://github.com/barakplasma/tev-d1-vllm-docs/tree/dff74a4b5f656411e65abb8367009682dd0220ad/benchmarks/nemotron-3.5-decision-8b/results-20261216), [October archive](https://chatgpt.com/library?file_id=libfile_4449787fce7081919e38587d5a80c480&account_id=personal), [NVIDIA model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16).

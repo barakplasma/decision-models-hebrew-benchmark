@@ -4,6 +4,8 @@ nav:
   - Overview: index.md
   - Tev1-4B: tev.md
   - LiquidAI d1-3B: d1.md
+  - NVIDIA Nemotron: nemotron.md
+  - Benchmark comparison: comparison.md
   - Decision API: decision-api.md
   - Operations: operations.md
   - Hugo hosting: hugo.md

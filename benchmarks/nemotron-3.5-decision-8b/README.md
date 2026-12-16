@@ -1,8 +1,12 @@
 # Nemotron 3.5 Decision 8B — 2026-12-16
 
-**Attempt blocked before inference.** One unauthenticated POST to the [NVIDIA hosted decision API](https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/apireference) returned HTTP 401. No NVIDIA key was configured, no local NVIDIA GPU was exposed, and OpenRouter's exact-model search returned no entry. No GPU was rented. There are zero model responses and no observed quality, throughput, latency or cost-per-task values. Do not use authentication latency or zero spend as a model metric.
+**Hosted quality checkpoint complete; local vLLM benchmark pending.** The initial unauthenticated attempt returned HTTP 401. A subsequent commit (`dff74a4`) preserved aggregate results for 752/752 accepted text quality requests and 4/4 prefiltered email searches. The original request-level output, full-search/load results, exact hosted precision/layout/revision and attributable billing are not present in the repository. No local GPU results are established. See [unified comparison](../../docs/comparison.md).
 
-## Reproduce
+## Reproduce on local vLLM (preferred)
+
+See [Nemotron deployment](../../docs/nemotron.md) and `replay_vllm.py`. This uses only the local vLLM server, with explicit accuracy or throughput attention layout, and retains the original archived runner. The hosted script below is preserved for historical reproducibility only; it is not required for local evaluation.
+
+## Historical hosted replay
 
 Download [four-model-data-20261026.zip](https://chatgpt.com/library?file_id=libfile_4449787fce7081919e38587d5a80c480&account_id=personal) from the original account. Use Python 3.11+ and a fresh output directory. The script checks the archive digest and extracts only the original runner and text fixtures.
 

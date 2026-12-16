@@ -4,9 +4,15 @@ Deploy the exact model revisions that completed our 26 October 2026 evaluation u
 
 - [Deploy Tev1-4B](tev.md)
 - [Deploy LiquidAI d1-3B](d1.md)
+- [Deploy NVIDIA Nemotron 3.5 Decision 8B](nemotron.md)
+- [Unified decision-model comparison](comparison.md)
 - [Decision API examples](decision-api.md)
 - [Operations and troubleshooting](operations.md)
 - [Build and host with Chainguard Hugo](hugo.md)
+
+## December update
+
+The newer [Nemotron hosted quality checkpoint](comparison.md) completes the original text screening suite and leads relevance ranking. Local BF16 performance is still unmeasured. The table below describes the historical October local baselines, not the December hosted run.
 
 ## Choose a model
 

@@ -1,0 +1,9 @@
+model,date,environment,precision,layout,variant,language,noul_accuracy,mail_accuracy,category_accuracy,ndcg5,ranking_queries,quality_cases_per_language_variant,short_c1_e2e_ms,short_c8_decisions_s,gpu_usd_per_million
+Tev1-4B,2026-10-26,local_L40S_vLLM,BF16,,improved,en,1,0.875,0.7222222222222222,0.9602663011992347,8,188,50.06653553573415,65.10470235115963,2.0053168333581994
+Tev1-4B,2026-10-26,local_L40S_vLLM,BF16,,improved,he,1,0.875,0.7222222222222222,0.9387657774858227,8,188,,,
+LiquidAI d1-3B,2026-10-26,local_L40S_vLLM,BF16,,improved,en,0.875,0.9166666666666666,0.7777777777777778,0.9403782619113175,8,188,19.515073974616826,133.17637179359812,0.980320711529036
+LiquidAI d1-3B,2026-10-26,local_L40S_vLLM,BF16,,improved,he,0.75,0.5,0.6666666666666666,0.8967397800703711,8,188,,,
+Nemotron 3.5 Decision 8B,2026-12-16,NVIDIA_hosted,unknown,unknown,baseline,en,1.0,1.0,0.8333333333333334,0.9652502940303802,8,188,,,
+Nemotron 3.5 Decision 8B,2026-12-16,NVIDIA_hosted,unknown,unknown,baseline,he,1.0,0.9166666666666666,0.8055555555555556,0.9356353330438419,8,188,,,
+Nemotron 3.5 Decision 8B,2026-12-16,NVIDIA_hosted,unknown,unknown,improved,en,1.0,0.9583333333333334,0.7777777777777778,0.9858109970510559,8,188,,,
+Nemotron 3.5 Decision 8B,2026-12-16,NVIDIA_hosted,unknown,unknown,improved,he,1.0,0.9583333333333334,0.7777777777777778,0.981526424119361,8,188,,,
