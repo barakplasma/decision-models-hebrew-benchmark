@@ -1,0 +1,13 @@
+lang,variant,category_group,correct,total,accuracy
+en,baseline,canonical_hidden,4,8,0.5
+en,baseline,canonical_named,6,8,0.75
+en,baseline,original_traits,20,20,1
+en,improved,canonical_hidden,3,8,0.375
+en,improved,canonical_named,5,8,0.625
+en,improved,original_traits,20,20,1
+he,baseline,canonical_hidden,3,8,0.375
+he,baseline,canonical_named,6,8,0.75
+he,baseline,original_traits,20,20,1
+he,improved,canonical_hidden,2,8,0.25
+he,improved,canonical_named,6,8,0.75
+he,improved,original_traits,20,20,1

@@ -1,0 +1,5 @@
+lang,query,latest,gold,model_calls,e2e_ms,sum_input_tokens,failed
+en,saas,M09,M09,8,3568.181439,1464,0
+en,industrial,M06,M06,8,3155.7844390000014,1448,0
+he,saas,M09,M09,8,2628.9890820000323,1640,0
+he,industrial,M06,M06,8,2974.4262969999795,1496,0

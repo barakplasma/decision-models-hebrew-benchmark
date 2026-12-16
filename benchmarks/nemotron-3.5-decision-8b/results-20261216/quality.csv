@@ -1,0 +1,17 @@
+variant,lang,track,attempted,successful,accuracy,ndcg5,complete_scored_queries
+baseline,en,noul,32,32,1.0,,
+baseline,en,mail_noul,24,24,1.0,,
+baseline,en,category,36,36,0.8333333333333334,,
+baseline,en,ranking,96,96,,0.9652502940303802,8
+baseline,he,noul,32,32,1.0,,
+baseline,he,mail_noul,24,24,0.9166666666666666,,
+baseline,he,category,36,36,0.8055555555555556,,
+baseline,he,ranking,96,96,,0.9356353330438419,8
+improved,en,noul,32,32,1.0,,
+improved,en,mail_noul,24,24,0.9583333333333334,,
+improved,en,category,36,36,0.7777777777777778,,
+improved,en,ranking,96,96,,0.9858109970510559,8
+improved,he,noul,32,32,1.0,,
+improved,he,mail_noul,24,24,0.9583333333333334,,
+improved,he,category,36,36,0.7777777777777778,,
+improved,he,ranking,96,96,,0.981526424119361,8
