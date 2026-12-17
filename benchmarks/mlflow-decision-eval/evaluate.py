@@ -116,6 +116,7 @@ def main():
     expected = {(row["inputs"]["dataset"], row["inputs"]["case_id"]): row["expectations"]
                 for rows in rows_by_dataset.values() for row in rows}
 
+    @mlflow.trace
     def predict(dataset, case_id, state, question):
         body = {"model": args.model, "state": state, "questions": {"answer": question}}
         if args.layout != "model-default":
@@ -141,6 +142,19 @@ def main():
             with write_lock, args.export_jsonl.open("a") as file:
                 file.write(json.dumps(record, ensure_ascii=False) + "\n")
         return output
+
+    # Fail promptly on an incompatible server or request shape instead of
+    # spending the entire rental recording hundreds of identical errors.
+    probe = rows_by_dataset[datasets[0]][0]["inputs"]
+    probe_body = {"model": args.model, "state": probe["state"], "questions": {"answer": probe["question"]}}
+    if args.layout != "model-default":
+        probe_body["read_kwargs"] = {"decision_attention_layout": args.layout}
+    probe_request = urllib.request.Request(args.endpoint, data=json.dumps(probe_body).encode(),
+                                           headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(probe_request, timeout=120) as response:
+        probe_answer = json.load(response)["answers"]["answer"]
+    if probe_answer["type"] != probe["question"]["type"] or not probe_answer["probabilities"]:
+        raise ValueError("The model server returned an invalid smoke-test response")
 
     with mlflow.start_run(run_name=args.run_label):
         mlflow.log_params({"model": args.model, "revision": args.revision, "image_digest": args.image_digest,

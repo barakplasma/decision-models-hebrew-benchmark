@@ -24,10 +24,11 @@ print('torch',importlib.metadata.version('torch'))
 PY
 for config in nemotron tev d1 mammoth; do
   printf 'BENCH_STATUS start %s\n' "$config"
+  serve_options=()
   case "$config" in
    nemotron) model=nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16; revision=23d5cfcfa6df559b92b1d4be81c7d980055f829e; layout=state_sees_own_question;;
-   tev) model=togethercomputer/Tev1-4B-experimental; revision=0b7becf017daa0e5eb222f8ce7483c8c8259c52f; layout=model-default;;
-   d1) model=LiquidAI/d1-3B; revision=051bcc464b01b9f92942b364d9586b0ef5912432; layout=model-default;;
+   tev) serve_options=(--logprobs-mode raw_logprobs); model=togethercomputer/Tev1-4B-experimental; revision=0b7becf017daa0e5eb222f8ce7483c8c8259c52f; layout=model-default;;
+   d1) serve_options=(--logprobs-mode raw_logprobs); model=LiquidAI/d1-3B; revision=051bcc464b01b9f92942b364d9586b0ef5912432; layout=model-default;;
    mammoth) model=baselabs/mammoth-1; revision=858aab610d4d124315ebf72d2f36c5e7341f758f; layout=model-default;;
   esac
   out="$work/$config"
@@ -36,7 +37,7 @@ for config in nemotron tev d1 mammoth; do
   started=$SECONDS
   setsid vllm serve "$model" --revision "$revision" --host 127.0.0.1 --port 8001 \
     --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288 \
-    --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching > "$out/server.log" 2>&1 &
+    --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching "${serve_options[@]}" > "$out/server.log" 2>&1 &
   server_pid=$!
   server_ready=0
   while (( SECONDS - started < 850 )); do
