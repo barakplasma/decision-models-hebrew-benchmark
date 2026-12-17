@@ -5,6 +5,7 @@ import math
 import os
 from pathlib import Path
 import random
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -98,6 +99,7 @@ def main():
     parser.add_argument("--run-label", required=True)
     parser.add_argument("--gpu", required=True)
     parser.add_argument("--dataset", choices=DATASETS, action="append")
+    parser.add_argument("--export-jsonl", type=Path)
     args = parser.parse_args()
     # No remote inference or proxy fallback.
     from urllib.parse import urlsplit
@@ -109,6 +111,10 @@ def main():
     mlflow.set_tracking_uri("sqlite:///" + str(args.database.resolve()))
     mlflow.set_experiment("decision-benchmark")
     datasets = args.dataset or list(DATASETS)
+    write_lock = threading.Lock()
+    rows_by_dataset = {name: list(load_rows(name)) for name in datasets}
+    expected = {(row["inputs"]["dataset"], row["inputs"]["case_id"]): row["expectations"]
+                for rows in rows_by_dataset.values() for row in rows}
 
     def predict(dataset, case_id, state, question):
         body = {"model": args.model, "state": state, "questions": {"answer": question}}
@@ -129,13 +135,18 @@ def main():
         except (OSError, ValueError, KeyError, TypeError) as exc:
             output = {"error": str(exc)}
         output["elapsed_ms"] = (time.perf_counter() - start) * 1000
+        if args.export_jsonl:
+            record = {"dataset": dataset, "case_id": case_id, "expected": expected[(dataset, case_id)],
+                      "output": output}
+            with write_lock, args.export_jsonl.open("a") as file:
+                file.write(json.dumps(record, ensure_ascii=False) + "\n")
         return output
 
     with mlflow.start_run(run_name=args.run_label):
         mlflow.log_params({"model": args.model, "revision": args.revision, "image_digest": args.image_digest,
                            "gpu": args.gpu, "layout": args.layout, "endpoint": args.endpoint})
         for name in datasets:
-            rows = list(load_rows(name))
+            rows = rows_by_dataset[name]
             result = evaluate(data=rows, predict_fn=predict, scorers=[exact_agreement, decision_score])
             for metric, value in result.metrics.items():
                 if isinstance(value, (int, float)) and math.isfinite(value):

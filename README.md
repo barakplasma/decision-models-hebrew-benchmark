@@ -4,23 +4,9 @@ This repository contains deployment guides and benchmark results for NVIDIA Nemo
 
 The [benchmark comparison](docs/comparison.md) summarizes the completed runs. The [MLflow report](benchmarks/mlflow-decision-eval/report.md) combines the historical results with slots for the new evaluations. **The When2Call and EvalSafe model runs are pending.**
 
-## View the documentation as a website
+## Read the documentation
 
-Install and start Docker, then run the following commands in a terminal:
-
-```sh
-git clone https://github.com/barakplasma/tev-d1-vllm-docs.git
-cd tev-d1-vllm-docs
-git switch eval/mlflow-decision-benchmarks
-docker build -f Dockerfile.hugo -t decision-docs .
-docker run --rm -p 127.0.0.1:8080:8080 decision-docs
-```
-
-Open **http://localhost:8080/** in your browser. The completed benchmark comparison is at **http://localhost:8080/comparison/**. Leave the terminal running while you browse, and press **Ctrl+C** to stop the site.
-
-If port 8080 is in use, change the run command to `docker run --rm -p 127.0.0.1:8085:8080 decision-docs` and open **http://localhost:8085/**. Building and viewing the site needs no GPU. For deployment, offline image preparation, and Hugo details, see [Build and host with Chainguard Hugo](docs/hugo.md).
-
-The website is built from `docs/`. The MLflow report is available as [Markdown on this branch](benchmarks/mlflow-decision-eval/report.md) and is not currently included in the website build.
+Browse the [benchmark comparison](docs/comparison.md), [deployment guides](docs/index.md), and [MLflow evaluation report](benchmarks/mlflow-decision-eval/report.md) directly on GitHub. The MLflow UI can also display the SQLite evaluation datasets and experiment runs.
 
 ## Completed benchmark results
 
@@ -74,7 +60,6 @@ Model serving and live evaluations require compatible GPU resources. Review the 
 | Path | Contents |
 |---|---|
 | `docs/` | Documentation site source and deployment guides |
-| `hugo/` and `Dockerfile.hugo` | Hugo site configuration, templates, and container build |
 | `benchmarks/nemotron-3.5-decision-8b/` | Completed local and hosted results, raw records, and reproduction scripts |
 | `benchmarks/mlflow-decision-eval/` | MLflow client, SQLite database, fixed dataset subsets, and report |
 | `four-model-data-20261026.zip` | Original October fixtures and historical results |
