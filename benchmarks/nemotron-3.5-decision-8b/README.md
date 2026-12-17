@@ -1,14 +1,30 @@
-# Nemotron 3.5 Decision 8B — 2026-12-16
+# Nemotron 3.5 Decision 8B benchmark
 
-**Hosted quality checkpoint complete; local vLLM benchmark pending.** The initial unauthenticated attempt returned HTTP 401. A subsequent commit (`dff74a4`) preserved aggregate results for 752/752 accepted text quality requests and 4/4 prefiltered email searches. The original request-level output, full-search/load results, exact hosted precision/layout/revision and attributable billing are not present in the repository. No local GPU results are established. See [unified comparison](../../docs/comparison.md).
+The [Vast.ai benchmark report](results-vast-20261217/report.md) contains the same-GPU BF16 results and the original request records. The December 16 hosted checkpoint in `results-20261216/` separately preserves aggregates for 752 accepted text quality requests and four successful prefiltered email searches. Its request records, exact precision, layout, revision, and attributable billing are unavailable. See the [unified comparison](../../docs/comparison.md).
 
 ## Reproduce on local vLLM (preferred)
 
 See [Nemotron deployment](../../docs/nemotron.md) and `replay_vllm.py`. This uses only the local vLLM server, with explicit accuracy or throughput attention layout, and retains the original archived runner. The hosted script below is preserved for historical reproducibility only; it is not required for local evaluation.
 
+The original `four-model-data-20261026.zip` is included at the repository root.
+On a Vast.ai rental, allow for earlier charges, model transfers, startup and cleanup when setting the remaining allowance.
+Find a verified L40S offer and pass its ID and the fresh CLI search output to the campaign controller.
+
+```sh
+vastai search offers 'gpu_name=L40S num_gpus=1 verified=true direct_port_count>=1 rentable=true disk_space>=100 cuda_max_good>=13.2' \
+  --storage 100 -o dph_total --limit 12 --raw > offers.json
+python3 run_vast_campaign.py --offers offers.json --offer-id OFFER_ID --allowance REMAINING_USD
+```
+
+When SSH ports are unavailable, `run_vast_onstart.py offers.json OFFER_ID --allowance REMAINING_USD` uses Vast's startup command and its authenticated HTTPS logs. Both controllers start an external cleanup watchdog and verify the rental is absent when they finish. In either case, the vLLM server and benchmark client communicate over loopback inside one GPU container. The benchmark uses only the 752 matched text requests per configuration. The eight image requests are unsupported on this text-only Nemotron checkpoint.
+
+The pinned Nemotron serving image rejects the API's top-level `instructions` field. For both layouts, the client serializes that verbatim global instruction and the original evidence as separate fields in the state. The original individual questions, criteria, labels, ranking groups, and scoring rules stay intact. Baseline requests without a global instruction retain their original state shape. The global instruction's placement differs from the October control runs and the December hosted replay.
+
+For an existing GPU host, mount the archive and benchmark scripts into the pinned image and invoke `run_same_gpu.sh ARCHIVE RESULTS IMAGE_DIGEST` inside it. It runs the Nemotron accuracy mode followed by the packed throughput mode. After exporting the results, place each run's `requests.jsonl`, `summary.json`, and `provenance.json` directly under its configuration directory. Run `summarize_same_gpu.py ARCHIVE RESULTS --hourly-rate GPU_AND_DISK_USD_HOURLY` to regenerate the comparison CSVs from the raw responses, original fixture labels, and measured load windows.
+
 ## Historical hosted replay
 
-Download [four-model-data-20261026.zip](https://chatgpt.com/library?file_id=libfile_4449787fce7081919e38587d5a80c480&account_id=personal) from the original account. Use Python 3.11+ and a fresh output directory. The script checks the archive digest and extracts only the original runner and text fixtures.
+Use the repository's `four-model-data-20261026.zip`, Python 3.11+, and a fresh output directory. The script checks the archive digest and extracts only the original runner and text fixtures.
 
 ```sh
 python3 replay.py four-model-data-20261026.zip prepared --prepare-only

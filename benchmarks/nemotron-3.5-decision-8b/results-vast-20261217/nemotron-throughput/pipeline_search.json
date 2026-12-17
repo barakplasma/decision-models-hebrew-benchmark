@@ -1,0 +1,42 @@
+[
+  {
+    "lang": "en",
+    "query": "saas",
+    "latest": "M09",
+    "gold": "M09",
+    "model_calls": 8,
+    "e2e_ms": 147.03599992208183,
+    "sum_input_tokens": 1464,
+    "failed": 0
+  },
+  {
+    "lang": "en",
+    "query": "industrial",
+    "latest": "M06",
+    "gold": "M06",
+    "model_calls": 8,
+    "e2e_ms": 147.393116960302,
+    "sum_input_tokens": 1448,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "saas",
+    "latest": "M09",
+    "gold": "M09",
+    "model_calls": 8,
+    "e2e_ms": 159.06711481511593,
+    "sum_input_tokens": 1640,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "industrial",
+    "latest": "M06",
+    "gold": "M06",
+    "model_calls": 8,
+    "e2e_ms": 149.25435790792108,
+    "sum_input_tokens": 1496,
+    "failed": 0
+  }
+]

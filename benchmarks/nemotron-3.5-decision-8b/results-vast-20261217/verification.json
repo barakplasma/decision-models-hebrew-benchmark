@@ -1,0 +1,14 @@
+{
+  "nemotron-accuracy": {
+    "requests": 1202,
+    "quality_requests": 752,
+    "errors": 0,
+    "raw_jsonl_sha256": "27bcb95cabff2bed7452b2ef5683d5ba3906ec854292b834e8ef54a71e71ef8c"
+  },
+  "nemotron-throughput": {
+    "requests": 1255,
+    "quality_requests": 752,
+    "errors": 0,
+    "raw_jsonl_sha256": "8442b08c26bb1adbf7ccd97926cab79eba48827bdfd8ada2b8d2175e6aa8ab6e"
+  }
+}

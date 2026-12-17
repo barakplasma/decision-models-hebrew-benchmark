@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import runpy
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -49,10 +50,24 @@ def edit(old, new):
         raise ValueError("Original runner changed: " + old)
     src = src.replace(old, new)
 
-# Preserve all original evidence, instructions, criteria, labels and order.
-# Chat-only options and unsupported images are the only exclusions.
-edit(" return b\n", " b.pop('chat_template_kwargs',None)\n b['read_kwargs']={'decision_attention_layout':"+repr(a.layout)+"}\n return b\n")
-edit("for length in ([] if args.name=='jev' else ['short','medium','long']):", "for length in []:  # Nemotron decision model has no chat decoder")
+read_options = {
+    "read_kwargs": {"decision_attention_layout": a.layout},
+}
+# Nemotron uses typed reads.
+edit(" return b\n", f" b.pop('chat_template_kwargs',None)\n b.update({read_options!r})\n return b\n")
+# This vLLM build rejects Nemotron's top-level instructions field. Carry the
+# verbatim instruction and evidence as distinct state fields for both layouts.
+edit(" try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'",
+     " if 'instructions' in b:b['state']={'instructions':b.pop('instructions'),'state':b['state']}\n"
+     " try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'")
+# This benchmark reports decision performance only.
+src = src.split("# Stock chat streaming probes for actual TTFT and decoding, distinct from decisions.", 1)[0]
+edit(" try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'", " r['question_count']=len(b['questions'])\n try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'")
+edit("'output_tokens_s':sum(r['usage'].get('output_tokens',0) for r in ok)/elapsed,",
+     "'requests_s':len(ok)/elapsed,'errors':len(result)-len(ok),")
+edit("'p95_e2e_ms':lat[min(len(lat)-1,int(.95*len(lat)))] if lat else None",
+     "'p95_e2e_ms':lat[min(len(lat)-1,int(.95*len(lat)))] if lat else None,"
+     "'p99_e2e_ms':lat[min(len(lat)-1,int(.99*len(lat)))] if lat else None")
 # Prevent partial multi-question responses from inflating decisions/s.
 edit("  r['response']=o;r['usage']=o.get('usage',{});r['status']=200\n",
      "  r['response']=o;r['usage']=o.get('usage',{})\n"
@@ -76,7 +91,8 @@ url = f"http://127.0.0.1:{a.port}/v1/systemone"
     "archive_sha256": ARCHIVE_SHA, "model": a.model, "revision": a.revision,
     "image_digest": a.image_digest, "runtime": "local vLLM",
     "layout": a.layout, "endpoint": url, "quality_requests": 752,
-    "unsupported_image_requests": 8, "quality_only": a.quality_only,
+    "excluded_image_requests": 8, "quality_only": a.quality_only,
+    "instruction_adaptation": "The original global instruction and evidence are passed as distinct state fields for both Nemotron layouts.",
     "cache_label": "off (operator must disable prefix caching)"
 }, indent=2))
 if a.prepare_only:
@@ -92,13 +108,16 @@ os.environ["DECISION_URL"] = url
 
 def smoke(questions, instructions=None):
     body = {"model": a.model, "state": "The client confirmed release on Tuesday.",
-            "questions": questions, "read_kwargs": {"decision_attention_layout": a.layout}}
+            "questions": questions, **read_options}
     if instructions is not None:
-        body["instructions"] = instructions
+        body["state"] = {"instructions": instructions, "state": body["state"]}
     req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        result = json.load(response)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            result = json.load(response)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"Smoke test HTTP {error.code}: {error.read(2000).decode(errors='replace')}") from error
     answers = result["answers"]
     if set(answers) != set(questions):
         raise ValueError("Smoke test: answer IDs differ")

@@ -1,6 +1,17 @@
 # Decision model comparison
 
-## Observed quality — October fixtures
+## December 17 local Nemotron results
+
+Both BF16 layouts completed 752 of 752 text quality requests on the same Vast.ai L40S. The eight image requests are unsupported. The original baseline and improved prompt variants, raw requests, scoring, and 24 serving measurements are available in the [local Nemotron report](https://github.com/barakplasma/tev-d1-vllm-docs/blob/main/benchmarks/nemotron-3.5-decision-8b/results-vast-20261217/report.md).
+
+| Layout | English / Hebrew NOUL | English / Hebrew houses, improved | English / Hebrew nDCG@5, improved | Short four-question decisions/s at concurrency 8 | USD per million short four-question decisions |
+|---|---:|---:|---:|---:|---:|
+| Accuracy | 100% / 100% | 88.9% / 86.1% | 0.9477 / 0.9393 | 39.01 | 5.42 |
+| Throughput | 100% / 100% | 80.6% / 80.6% | 0.9815 / 0.9871 | 67.35 | 3.14 |
+
+Packing improved throughput by 1.73×, 2.37× and 3.45× for short, medium and long four-question states at concurrency eight. Single-question short throughput held at approximately 39 decisions per second. Both layouts got all four prefiltered email searches right. Packed mode got three of four full searches right with either prompt variant. Accuracy mode got two of four.
+
+## Historical local and hosted quality on the October fixtures
 
 Improved prompt variant, same text case definitions (32 NOUL, 24 mail eligibility, 36 house cases and 96 ranking candidates across eight queries per language).
 
@@ -29,6 +40,6 @@ The hosted prefiltered workflow took 2.63–3.57 s, including HTTP and provider 
 
 These are from the earlier seven-qualifying-query evaluation, not the eight-query October 26/December replay. Jev reference quality uses the publisher classifier; the vLLM adapter failed probability parity. Do not rank its speed against L40S or combine its quality with the adapter's latency as one certified deployment.
 
-**Recommendation:** Nemotron is the leading candidate for a non-Chinese, text-only vLLM deployment based on hosted quality; d1 remains the measured speed and vision baseline. Verify the exact local checkpoint before replacing Tev. No new GPU rental was authorized or started in this documentation update.
+The historical d1 results provide a speed and vision reference. The local Nemotron run above verifies the pinned BF16 checkpoint for text decisions. A replacement decision also depends on your workload's mix of classification, ranking, and image inputs.
 
 Sources: [December checkpoint](https://github.com/barakplasma/tev-d1-vllm-docs/tree/dff74a4b5f656411e65abb8367009682dd0220ad/benchmarks/nemotron-3.5-decision-8b/results-20261216), [October archive](https://chatgpt.com/library?file_id=libfile_4449787fce7081919e38587d5a80c480&account_id=personal), [NVIDIA model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16).

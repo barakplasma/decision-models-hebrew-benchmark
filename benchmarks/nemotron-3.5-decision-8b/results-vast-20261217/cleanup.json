@@ -1,0 +1,14 @@
+{
+  "confirmed_absent": true,
+  "destroy_requests": [
+    {
+      "id": 66407227,
+      "response": {
+        "error": true,
+        "status_code": 404,
+        "msg": "Instance 66407227 not found."
+      }
+    }
+  ],
+  "time": 1797506945.00022
+}

@@ -1,0 +1,9 @@
+image_digest=vllm/vllm-openai@sha256:63551efc48aedc623bfc6e9fbb99a5d6a4db385aed8e50b10a5f425b5af51979
+python_bin=/usr/bin/python3
+vllm_bin=/usr/local/bin/vllm
+3.14.11 (main, Dec  8 2026, 20:54:55) [GCC 13.3.0]
+vllm 0.35.0rc1.dev724+g910d7541d
+torch 2.14.0+cu132
+name, uuid, pci.bus_id, driver_version, memory.total [MiB]
+NVIDIA L40S, GPU-ac761e4b-7e19-8d46-ea71-6ff47f3abe1c, 00000000:00:1C.0, 595.91.07, 46068 MiB
+Linux x86_64

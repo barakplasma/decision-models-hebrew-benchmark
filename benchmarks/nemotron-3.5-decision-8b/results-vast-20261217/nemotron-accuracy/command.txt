@@ -1,0 +1,1 @@
+/usr/local/bin/vllm serve nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 --revision 23d5cfcfa6df559b92b1d4be81c7d980055f829e --host 127.0.0.1 --port 8001 --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288 --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching

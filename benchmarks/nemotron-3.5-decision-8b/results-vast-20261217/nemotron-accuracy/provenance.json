@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "771dac3410a25b6e612c5bb910114ef4d2d079cbf9de91d2acda79fc39046276",
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "image_digest": "vllm/vllm-openai@sha256:63551efc48aedc623bfc6e9fbb99a5d6a4db385aed8e50b10a5f425b5af51979",
+  "runtime": "local vLLM",
+  "layout": "state_sees_own_question",
+  "endpoint": "http://127.0.0.1:8001/v1/systemone",
+  "quality_requests": 752,
+  "excluded_image_requests": 8,
+  "quality_only": false,
+  "instruction_adaptation": "The original global instruction and evidence are passed as distinct state fields for all configurations.",
+  "cache_label": "off (operator must disable prefix caching)"
+}

@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-12-17T11:33:46+00:00",
+  "source": "Vast.ai posted instance charges",
+  "campaign_instance_ids": [
+    66403395,
+    66404213,
+    66404425,
+    66405027,
+    66405982,
+    66407227
+  ],
+  "posted_usd_by_instance": {
+    "66403395": "0.051",
+    "66404213": "0.034",
+    "66404425": "0.079",
+    "66405027": "0.157",
+    "66405982": "0.114",
+    "66407227": "0.285"
+  },
+  "posted_total_usd": "0.720",
+  "successful_nemotron_instance_id": 66407227,
+  "no_active_vast_instances_at_check": true,
+  "successful_instance_gpu_plus_disk_usd_per_hour": "0.7611111111111112",
+  "earlier_hugging_face_charges_reserved_usd": "1.42",
+  "total_with_unverified_reserve_usd": "2.140",
+  "note": "The successful instance charge includes the later Tev run and partial d1 activity before the scope was narrowed. Billing provides no per-configuration split."
+}

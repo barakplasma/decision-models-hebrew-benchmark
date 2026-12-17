@@ -1,6 +1,6 @@
 baseURL = 'http://localhost:8080/'
 locale = 'en-US'
-title = 'Tev and d1 on vLLM'
+title = 'Decision models on vLLM'
 disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
 [markup.highlight]
 noClasses = true
@@ -20,14 +20,22 @@ name = 'd1-3B'
 url = '/d1/'
 weight = 3
 [[menus.main]]
+name = 'Nemotron 3.5 Decision 8B'
+url = '/nemotron/'
+weight = 4
+[[menus.main]]
+name = 'Benchmark comparison'
+url = '/comparison/'
+weight = 5
+[[menus.main]]
 name = 'Decision API'
 url = '/decision-api/'
-weight = 4
+weight = 6
 [[menus.main]]
 name = 'Operations'
 url = '/operations/'
-weight = 5
+weight = 7
 [[menus.main]]
 name = 'Hugo hosting'
 url = '/hugo/'
-weight = 6
+weight = 8

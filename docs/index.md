@@ -12,7 +12,7 @@ Deploy the exact model revisions that completed our 26 October 2026 evaluation u
 
 ## December update
 
-The newer [Nemotron hosted quality checkpoint](comparison.md) completes the original text screening suite and leads relevance ranking. Local BF16 performance is still unmeasured. The table below describes the historical October local baselines, not the December hosted run.
+The [December 17 local Nemotron results](comparison.md#december-17-local-nemotron-results) cover both attention layouts on one Vast.ai L40S. The [historical local and hosted results](comparison.md#historical-local-and-hosted-quality-on-the-october-fixtures) preserve the October baselines and the December 16 NVIDIA-hosted measurements.
 
 ## Choose a model
 
