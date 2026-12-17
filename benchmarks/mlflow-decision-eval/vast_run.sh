@@ -9,7 +9,7 @@ export MLFLOW_ENABLE_ASYNC_LOGGING=false PYTHONUNBUFFERED=1
 image='vllm/vllm-openai@sha256:63551efc48aedc623bfc6e9fbb99a5d6a4db385aed8e50b10a5f425b5af51979'
 branch_ref=$1
 printf 'BENCH_STATUS bootstrap\n'
-git clone --quiet --depth 1 --branch eval/mlflow-decision-benchmarks https://github.com/barakplasma/tev-d1-vllm-docs.git repo
+git clone --quiet --branch eval/mlflow-decision-benchmarks https://github.com/barakplasma/tev-d1-vllm-docs.git repo
 cd repo
 git checkout --quiet "$branch_ref"
 python3 -m venv /workspace/mlflow-venv
