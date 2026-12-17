@@ -2,7 +2,8 @@
 *.tar
 public/
 resources/
-.hugo_build.lock
 .env
 .env.*
 !.env.example
+__pycache__/
+mlflow-live-*/

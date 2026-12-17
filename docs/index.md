@@ -8,7 +8,6 @@ Deploy the exact model revisions that completed our 26 October 2026 evaluation u
 - [Unified decision-model comparison](comparison.md)
 - [Decision API examples](decision-api.md)
 - [Operations and troubleshooting](operations.md)
-- [Build and host with Chainguard Hugo](hugo.md)
 
 ## December update
 
@@ -44,7 +43,7 @@ Both models scored 20/20 in each language on explicit house-trait descriptions w
 
 ## Documentation format
 
-Copy this `docs/` directory into a Markdown documentation generator. Pages use ordinary Markdown, fenced code blocks and relative `.md` links. They require no MDX, proprietary components, plugins or front matter. Configure navigation in your generator if needed. Use [the included Hugo setup](hugo.md) for a distroless build and runtime. The root `mkdocs.yml` remains an optional alternative for MkDocs.
+Copy this `docs/` directory into a Markdown documentation generator. Pages use ordinary Markdown, fenced code blocks and relative `.md` links. They require no MDX, proprietary components, plugins or front matter. Configure navigation in your generator if needed. The root `mkdocs.yml` provides an optional navigation configuration for MkDocs.
 
 ## Provenance
 

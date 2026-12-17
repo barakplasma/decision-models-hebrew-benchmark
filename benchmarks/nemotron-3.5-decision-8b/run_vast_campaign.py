@@ -57,7 +57,12 @@ def destroy(run):
         time.sleep(max(0, 45 - (time.time() - (run / 'create-started').stat().st_mtime)))
     found = set(discover(run))
     if (run / 'id').exists():
-        found.add(int((run / 'id').read_text()))
+        instance = int((run / 'id').read_text())
+        result = cli('show', 'instance', instance)
+        if result.get('instances') or result.get('id'):
+            found.add(instance)
+        elif result.get('status_code') not in (None, 404):
+            raise RuntimeError('Could not determine whether the instance exists')
     confirmations = []
     for instance in sorted(found):
         answer = cli('destroy', 'instance', instance, '-y')
