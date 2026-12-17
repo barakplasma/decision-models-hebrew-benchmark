@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+trap 'printf "BENCH_STATUS fatal bootstrap-or-script-line-%s\n" "$LINENO"' ERR
 mkdir -p /workspace
 cd /workspace
 export HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_XET=1 MLFLOW_DISABLE_AGENT_HINT=1

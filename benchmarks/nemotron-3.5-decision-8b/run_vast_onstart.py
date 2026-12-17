@@ -109,6 +109,8 @@ def monitor(run, instance, configs):
             for line in sorted(new_markers):
                 if line.startswith("BENCH_STATUS "):
                     print(f"Vast startup job: {line.removeprefix('BENCH_STATUS ')}", flush=True)
+        if any(line.startswith("BENCH_STATUS fatal ") for line in seen_status):
+            raise RuntimeError("Vast startup script reported a fatal error; check provider logs")
         for config, code, count, digest in re.findall(
             r"BENCH_MANIFEST ([\w-]+) (\d+) (\d+) ([a-f0-9]{64})", "\n".join(sorted(seen_status))
         ):
