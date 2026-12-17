@@ -1,0 +1,1 @@
+/usr/local/bin/vllm serve togethercomputer/Tev1-4B-experimental --revision 0b7becf017daa0e5eb222f8ce7483c8c8259c52f --host 127.0.0.1 --port 8001 --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288 --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching --logprobs-mode raw_logprobs

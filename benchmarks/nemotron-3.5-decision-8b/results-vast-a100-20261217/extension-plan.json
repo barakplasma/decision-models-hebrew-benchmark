@@ -1,0 +1,13 @@
+{
+  "started": 1797510570.0322914,
+  "cap_usd": 1.0,
+  "reserved_transfer_usd": 0.09,
+  "gpu_disk_usd_per_hour": 1.375,
+  "configurations": [
+    "tev",
+    "d1"
+  ],
+  "deadline": 1797512690.0322914,
+  "machine_id": 160730,
+  "instance_id": 66412598
+}

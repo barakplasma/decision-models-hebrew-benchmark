@@ -1,0 +1,90 @@
+[
+  {
+    "lang": "en",
+    "query": "saas",
+    "variant": "baseline",
+    "latest": "M02",
+    "gold": "M09",
+    "candidates": 12,
+    "e2e_ms": 1118.6805900033505,
+    "sum_input_tokens": 2642,
+    "failed": 0
+  },
+  {
+    "lang": "en",
+    "query": "saas",
+    "variant": "improved",
+    "latest": "M09",
+    "gold": "M09",
+    "candidates": 12,
+    "e2e_ms": 1328.6080199977732,
+    "sum_input_tokens": 3362,
+    "failed": 0
+  },
+  {
+    "lang": "en",
+    "query": "industrial",
+    "variant": "baseline",
+    "latest": "M06",
+    "gold": "M06",
+    "candidates": 12,
+    "e2e_ms": 1074.8968709995097,
+    "sum_input_tokens": 2630,
+    "failed": 0
+  },
+  {
+    "lang": "en",
+    "query": "industrial",
+    "variant": "improved",
+    "latest": "M06",
+    "gold": "M06",
+    "candidates": 12,
+    "e2e_ms": 1331.5966150003078,
+    "sum_input_tokens": 3350,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "saas",
+    "variant": "baseline",
+    "latest": "M04",
+    "gold": "M09",
+    "candidates": 12,
+    "e2e_ms": 1184.0725379988726,
+    "sum_input_tokens": 2930,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "saas",
+    "variant": "improved",
+    "latest": "M09",
+    "gold": "M09",
+    "candidates": 12,
+    "e2e_ms": 1434.0388329983398,
+    "sum_input_tokens": 3650,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "industrial",
+    "variant": "baseline",
+    "latest": "M06",
+    "gold": "M06",
+    "candidates": 12,
+    "e2e_ms": 1193.9680979994591,
+    "sum_input_tokens": 2954,
+    "failed": 0
+  },
+  {
+    "lang": "he",
+    "query": "industrial",
+    "variant": "improved",
+    "latest": "M06",
+    "gold": "M06",
+    "candidates": 12,
+    "e2e_ms": 1437.6934440006153,
+    "sum_input_tokens": 3674,
+    "failed": 0
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "d1": {
+    "quality_requests": 752,
+    "quality_accepted": 752,
+    "errors_all_phases": 0,
+    "sha256": "ea0aa338886067d9281083cac75bee2d41a648be9c062ac0a6e22f9e3f7b120a"
+  },
+  "mammoth": {
+    "quality_requests": 752,
+    "quality_accepted": 752,
+    "errors_all_phases": 0,
+    "sha256": "09298f18f8995b25bee09bb154c0c8cb3f0cf16ccbabf7fa0ab4535ad196e572"
+  },
+  "nemotron-accuracy": {
+    "quality_requests": 752,
+    "quality_accepted": 752,
+    "errors_all_phases": 0,
+    "sha256": "d6eaa474626f19a9f5c8f89a8a755fc9bdc68205021d2d5cb5df05488aa1da59"
+  },
+  "nemotron-throughput": {
+    "quality_requests": 752,
+    "quality_accepted": 752,
+    "errors_all_phases": 0,
+    "sha256": "b55718459c29b439fa15fb6cf217df21d59a521ed55e1e4008d83d8e316c3d4d"
+  },
+  "tev": {
+    "quality_requests": 752,
+    "quality_accepted": 752,
+    "errors_all_phases": 0,
+    "sha256": "7eb4cd977f830efab8ed59ba5f8c4935beb167b11c399b83d3501582c9d1c246"
+  }
+}

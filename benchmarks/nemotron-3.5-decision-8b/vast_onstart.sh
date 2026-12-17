@@ -2,6 +2,10 @@
 set -euo pipefail
 
 image=$1
+shift
+if (( $# == 0 )); then
+  set -- nemotron-accuracy nemotron-throughput
+fi
 cd /workspace/decision-benchmark
 mkdir -p results
 printf 'BENCH_STATUS bootstrap\n'
@@ -10,7 +14,7 @@ curl -fL --silent --show-error --retry 2 --max-time 60 \
   -o four-model-data-20261026.zip
 printf '%s  %s\n' 771dac3410a25b6e612c5bb910114ef4d2d079cbf9de91d2acda79fc39046276 four-model-data-20261026.zip | sha256sum --check
 
-for config in nemotron-accuracy nemotron-throughput; do
+for config in "$@"; do
   printf 'BENCH_STATUS start %s\n' "$config"
   bash run_same_gpu.sh four-model-data-20261026.zip results "$image" "$config" &
   benchmark_pid=$!

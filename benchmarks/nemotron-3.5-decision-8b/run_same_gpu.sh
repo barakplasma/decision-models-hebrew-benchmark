@@ -50,9 +50,28 @@ timestamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 for config in "$@"; do
   model=nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
   revision=23d5cfcfa6df559b92b1d4be81c7d980055f829e
+  serve_options=()
+  replay_options=()
   case "$config" in
     nemotron-accuracy) layout=state_sees_own_question ;;
     nemotron-throughput) layout=state_sees_no_questions ;;
+    mammoth)
+      model=baselabs/mammoth-1
+      revision=858aab610d4d124315ebf72d2f36c5e7341f758f
+      layout=model-default
+      ;;
+    tev|d1)
+      layout=model-default
+      serve_options=(--logprobs-mode raw_logprobs)
+      replay_options=(--retain-chat-options)
+      if [[ "$config" == tev ]]; then
+        model=togethercomputer/Tev1-4B-experimental
+        revision=0b7becf017daa0e5eb222f8ce7483c8c8259c52f
+      else
+        model=LiquidAI/d1-3B
+        revision=051bcc464b01b9f92942b364d9586b0ef5912432
+      fi
+      ;;
     *) printf 'Unknown configuration %s\n' "$config" >&2; exit 2 ;;
   esac
 
@@ -63,7 +82,7 @@ for config in "$@"; do
   gpu_sampler_pid=$!
   command=("$vllm_bin" serve "$model" --revision "$revision" --host 127.0.0.1 --port "$port"
     --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288
-    --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching)
+    --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching "${serve_options[@]}")
   printf '%q' "${command[0]}" > "$run/command.txt"
   printf ' %q' "${command[@]:1}" >> "$run/command.txt"
   printf '\n' >> "$run/command.txt"
@@ -82,7 +101,7 @@ for config in "$@"; do
   printf '%s running %s\n' "$(timestamp)" "$config"
   if timeout --kill-after=10s 1200s "$python_bin" "$script_dir/replay_vllm.py" "$archive" "$run/replay" \
       --model "$model" --revision "$revision" --image-digest "$image_digest" \
-      --layout "$layout" --port "$port" > "$run/client.log" 2>&1; then
+      --layout "$layout" --port "$port" "${replay_options[@]}" > "$run/client.log" 2>&1; then
     printf 'Complete\n' > "$run/status.txt"
     printf '%s completed %s\n' "$(timestamp)" "$config"
   else

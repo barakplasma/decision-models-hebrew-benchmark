@@ -1,5 +1,17 @@
 # Decision model comparison
 
+## A100 matched comparison
+
+The December 17 A100 run replayed both Nemotron layouts, Mammoth 27B, Tev1-4B, and Liquid d1-3B on the same physical A100 80 GB. All five configurations completed 752 text requests. The [full report and request records](https://github.com/barakplasma/tev-d1-vllm-docs/tree/main/benchmarks/nemotron-3.5-decision-8b/results-vast-a100-20261217) include both prompt variants, ranking, search, latency percentiles, and serving cost.
+
+| Configuration | English / Hebrew NOUL | English / Hebrew nDCG@5, improved | Short q1 c1 median | Short q1 c8 decisions/s |
+|---|---:|---:|---:|---:|
+| Nemotron accuracy | 100% / 100% | 0.9477 / 0.9393 | 40.4 ms | 33.0 |
+| Nemotron throughput | 100% / 100% | 0.9858 / 0.9871 | 40.4 ms | 32.8 |
+| Mammoth 27B | 100% / 100% | 0.9724 / 0.9838 | 135.1 ms | 9.5 |
+| Tev1-4B | 100% / 100% | 0.9402 / 0.9288 | 45.6 ms | 65.1 |
+| Liquid d1-3B | 100% / 75% | 0.9144 / 0.8781 | 23.5 ms | 118.0 |
+
 ## December 17 local Nemotron results
 
 Both BF16 layouts completed 752 of 752 text quality requests on the same Vast.ai L40S. The eight image requests are unsupported. The original baseline and improved prompt variants, raw requests, scoring, and 24 serving measurements are available in the [local Nemotron report](https://github.com/barakplasma/tev-d1-vllm-docs/blob/main/benchmarks/nemotron-3.5-decision-8b/results-vast-20261217/report.md).
@@ -23,11 +35,14 @@ Improved prompt variant, same text case definitions (32 NOUL, 24 mail eligibilit
 
 Nemotron ties Tev on yes/no, improves Hebrew mail eligibility from 21/24 to 23/24, and improves Hebrew nDCG@5 by 0.04276. English nDCG improves by 0.02554. Its category accuracy is 28/36 in both languages versus Tev's 26/36 and d1's 28/36 English and 24/36 Hebrew. The hosted checkpoint has 752/752 accepted text cases across both variants and 4/4 prefiltered searches; baseline vs improved results are preserved in the benchmark CSVs. These are small synthetic screening sets, with repeated cases. No statistical generalization is established.
 
-| Model | Developer / foundation | Oct 26 local short median E2E | Local c8 decisions/s | Historical GPU USD / million |
+| Model and L40S run | Developer / foundation | Short q1 c1 median E2E | Short q1 c8 decisions/s | GPU and disk USD / million |
 |---|---|---:|---:|---:|
-| Tev1-4B | US / Qwen (China) | 50.1 ms | 65.1 | 2.01 |
-| d1-3B | US / Liquid LFM (US) | 19.5 ms | 133.2 | 0.98 |
-| Nemotron 8B | US / NVIDIA diffusion, Ministral lineage (France) | Not measured | Not measured | Not measured |
+| Tev1-4B, Oct 26 | US / Qwen (China) | 50.1 ms | 65.1 | 2.01 |
+| d1-3B, Oct 26 | US / Liquid LFM (US) | 19.5 ms | 133.2 | 0.98 |
+| Nemotron 8B accuracy, Dec 17 | US / NVIDIA diffusion, Ministral lineage (France) | 42.0 ms | 38.8 | 5.45 |
+| Nemotron 8B throughput, Dec 17 | US / NVIDIA diffusion, Ministral lineage (France) | 42.2 ms | 38.7 | 5.46 |
+
+The October runs used $0.47/hour and the December L40S run used $0.7611/hour. The runs used different vLLM builds and ran on separate rentals.
 
 The hosted prefiltered workflow took 2.63–3.57 s, including HTTP and provider overhead; it is not comparable with co-located GPU serving time. No hosted charge, local speed, model revision, precision or attention mode was recovered for the December run. Do not use its quality as proof of BF16 local quality.
 

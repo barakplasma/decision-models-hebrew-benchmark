@@ -1,0 +1,1 @@
+/usr/local/bin/vllm serve baselabs/mammoth-1 --revision 858aab610d4d124315ebf72d2f36c5e7341f758f --host 127.0.0.1 --port 8001 --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288 --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching

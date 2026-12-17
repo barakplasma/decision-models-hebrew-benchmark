@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import fmean, median
 from zipfile import ZipFile
 
-CONFIGS = ("nemotron-accuracy", "nemotron-throughput")
+CONFIGS = ("nemotron-accuracy", "nemotron-throughput", "mammoth", "tev", "d1")
 
 
 def write_csv(path, rows):
@@ -190,7 +190,7 @@ def hardware_metrics(config, run):
                  serving_mean_gpu_utilization_pct=fmean(s[3] for s in active) if active else None)]
 
 
-def summarize(archive, directory, hourly_rate):
+def summarize(archive, directory, hourly_rate, environment="Vast_L40S_vLLM"):
     fixtures = expected_cases(archive)
     unified, quality, ranking, serving, search, hardware = [], [], [], [], [], []
     for config in CONFIGS:
@@ -216,7 +216,7 @@ def summarize(archive, directory, hourly_rate):
             ndcg = row.get("ndcg", [])
             for_window = [w for w in windows if w["length"] == "short" and w["questions"] == 1]
             short = {w["concurrency"]: w for w in for_window}
-            unified.append(dict(configuration=config, model=provenance["model"], environment="Vast_L40S_vLLM",
+            unified.append(dict(configuration=config, model=provenance["model"], environment=environment,
                                 precision="BF16", layout=provenance["layout"], variant=variant, language=lang,
                                 noul_accuracy=accuracy("noul"), mail_accuracy=accuracy("mail_noul"),
                                 category_accuracy=accuracy("category"), ndcg5=fmean(ndcg) if ndcg else None,
@@ -238,5 +238,6 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--hourly-rate", required=True, type=float)
+    parser.add_argument("--environment", default="Vast_L40S_vLLM")
     args = parser.parse_args()
-    summarize(args.archive, args.directory, args.hourly_rate)
+    summarize(args.archive, args.directory, args.hourly_rate, args.environment)

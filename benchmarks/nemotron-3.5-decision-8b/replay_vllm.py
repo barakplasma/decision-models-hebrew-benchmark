@@ -19,7 +19,8 @@ parser.add_argument("archive", type=Path)
 parser.add_argument("directory", type=Path, help="fresh output directory")
 parser.add_argument("--port", type=int, default=8001)
 parser.add_argument("--model", default=MODEL, help="local served model ID")
-parser.add_argument("--layout", choices=LAYOUTS, default=LAYOUTS[0])
+parser.add_argument("--layout", choices=(*LAYOUTS, "model-default"), default=LAYOUTS[0])
+parser.add_argument("--retain-chat-options", action="store_true", help="Retain the original Tev and d1 thinking setting")
 parser.add_argument("--prepare-only", action="store_true")
 parser.add_argument("--quality-only", action="store_true", help="skip load and compound search after quality; prefilter still runs")
 parser.add_argument("--revision", default=None, help="record actual model revision")
@@ -50,13 +51,14 @@ def edit(old, new):
         raise ValueError("Original runner changed: " + old)
     src = src.replace(old, new)
 
-read_options = {
+read_options = {} if a.layout == "model-default" else {
     "read_kwargs": {"decision_attention_layout": a.layout},
 }
-# Nemotron uses typed reads.
-edit(" return b\n", f" b.pop('chat_template_kwargs',None)\n b.update({read_options!r})\n return b\n")
-# This vLLM build rejects Nemotron's top-level instructions field. Carry the
-# verbatim instruction and evidence as distinct state fields for both layouts.
+# Only Nemotron accepts the decision attention layout override.
+chat_option_edit = "" if a.retain_chat_options else " b.pop('chat_template_kwargs',None)\n"
+edit(" return b\n", f"{chat_option_edit} b.update({read_options!r})\n return b\n")
+# The pinned Nemotron and slot-decision strategies reject top-level instructions.
+# Carry the verbatim instruction and evidence as distinct state fields.
 edit(" try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'",
      " if 'instructions' in b:b['state']={'instructions':b.pop('instructions'),'state':b['state']}\n"
      " try:\n  req=urllib.request.Request(os.environ.get('DECISION_URL'")
@@ -92,7 +94,7 @@ url = f"http://127.0.0.1:{a.port}/v1/systemone"
     "image_digest": a.image_digest, "runtime": "local vLLM",
     "layout": a.layout, "endpoint": url, "quality_requests": 752,
     "excluded_image_requests": 8, "quality_only": a.quality_only,
-    "instruction_adaptation": "The original global instruction and evidence are passed as distinct state fields for both Nemotron layouts.",
+    "instruction_adaptation": "The original global instruction and evidence are passed as distinct state fields.",
     "cache_label": "off (operator must disable prefix caching)"
 }, indent=2))
 if a.prepare_only:

@@ -1,0 +1,6 @@
+configuration,startup_seconds,observed_samples,serving_samples,gpu_total_mib,peak_gpu_used_mib,serving_peak_gpu_used_mib,serving_mean_gpu_utilization_pct
+nemotron-accuracy,199,160,60,81920,20823,20823,97.2
+nemotron-throughput,34,73,56,81920,20703,20703,96.85714285714286
+mammoth,651,517,191,81920,79955,79955,99.25130890052355
+tev,217,146,37,81920,80381,80381,88.94594594594595
+d1,128,92,28,81920,80679,80679,85.85714285714286
