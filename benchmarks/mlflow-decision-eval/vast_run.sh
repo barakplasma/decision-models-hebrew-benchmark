@@ -39,7 +39,7 @@ for config in nemotron tev d1 mammoth; do
   started=$SECONDS
   setsid vllm serve "$model" --revision "$revision" --host 127.0.0.1 --port 8001 \
     --dtype bfloat16 --max-model-len 12288 --max-num-batched-tokens 12288 \
-    --max-num-seqs 8 --enforce-eager --no-enable-prefix-caching "${serve_options[@]}" > "$out/server.log" 2>&1 &
+    --max-num-seqs 8 --max-logprobs 64 --enforce-eager --no-enable-prefix-caching "${serve_options[@]}" > "$out/server.log" 2>&1 &
   server_pid=$!
   server_ready=0
   while (( SECONDS - started < 850 )); do

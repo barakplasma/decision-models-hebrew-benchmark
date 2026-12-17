@@ -133,6 +133,9 @@ def main():
             values = list(answer["probabilities"].values())
             if not all(math.isfinite(x) and 0 <= x <= 1 for x in values) or abs(sum(values) - 1) > .01:
                 raise ValueError("invalid decision probabilities")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read(4096).decode("utf-8", errors="replace")
+            output = {"error": f"HTTP {exc.code}: {detail}"}
         except (OSError, ValueError, KeyError, TypeError) as exc:
             output = {"error": str(exc)}
         output["elapsed_ms"] = (time.perf_counter() - start) * 1000
