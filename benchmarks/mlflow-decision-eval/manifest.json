@@ -1,0 +1,24 @@
+{
+  "seed": 20261217,
+  "when2call": {
+    "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+    "count": 300,
+    "classes": {
+      "cannot_answer": 100,
+      "request_for_info": 100,
+      "tool_call": 100
+    }
+  },
+  "evalsafe": {
+    "revision": "bda14bdd85be4d93140a842332359f526543b314",
+    "count": 300,
+    "classes": {
+      "choice": 100,
+      "noul": 100,
+      "score": 100
+    },
+    "reference": "model-generated consensus, selected where the two source answers agree"
+  },
+  "when2call-subset-sha256": "1cba8d1d993e7513a2fbfe9f9372a2bb3c687e3ee11fe6558915a051a3ad0f41",
+  "evalsafe-subset-sha256": "84df5e5caeea2dceaff4193ec5624ae27c5e91b0154465b486d7899efdc5ad42"
+}
