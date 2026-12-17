@@ -5,3 +5,5 @@ resources/
 .env
 .env.*
 !.env.example
+__pycache__/
+mlflow-live-*/
