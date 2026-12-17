@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+mkdir -p /workspace
 cd /workspace
 export HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_XET=1 MLFLOW_DISABLE_AGENT_HINT=1
 export MLFLOW_GENAI_EVAL_MAX_WORKERS=8 MLFLOW_GENAI_EVAL_SKIP_TRACE_VALIDATION=true

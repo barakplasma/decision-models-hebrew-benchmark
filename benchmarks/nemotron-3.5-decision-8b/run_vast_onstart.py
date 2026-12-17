@@ -80,7 +80,7 @@ def download(run, instance, config, count, expected_digest):
     with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
         for member in archive.getmembers():
             path = Path(member.name)
-            if member.name != "runtime.txt" and (path.is_absolute() or path.parts[0] != config or ".." in path.parts):
+            if member.name not in ("runtime.txt", "hardware.txt") and (path.is_absolute() or path.parts[0] != config or ".." in path.parts):
                 raise ValueError(f"Unexpected archive member {member.name!r}")
             if not member.isfile():
                 raise ValueError(f"Expected files only in benchmark archive: {member.name}")
