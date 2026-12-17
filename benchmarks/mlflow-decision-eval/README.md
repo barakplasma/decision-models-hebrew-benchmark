@@ -1,6 +1,6 @@
 # Decision evaluations with MLflow and SQLite
 
-This directory contains a SQLite MLflow tracking database, two fixed benchmark datasets, and a client for the local vLLM decision API. The database includes the selected records and historical A100, L40S, and hosted aggregate measurements in the `benchmark_historical` table. It does not contain completed runs of the new benchmarks.
+This directory contains a SQLite MLflow tracking database, two fixed benchmark datasets, and a client for the local vLLM decision API. The database includes the selected records and historical A100, L40S, and hosted aggregate measurements in the `benchmark_historical` table. It also contains the completed new benchmark observations and MLflow runs as they are imported. See [the report](report.md) for current coverage.
 
 Install Python 3.11 or newer and `pip install -r requirements.txt`. Run `mlflow server --backend-store-uri sqlite:///benchmarks/mlflow-decision-eval/evaluation.sqlite --host 127.0.0.1 --port 5000` from the repository root to inspect the database. The evaluation client talks directly to the same SQLite file, so avoid concurrent writers and commit only after all clients and the server stop. The database can contain input and output data, so use only data appropriate for the repository.
 
@@ -18,4 +18,4 @@ python benchmarks/mlflow-decision-eval/evaluate.py \
 
 The client permits only a loopback HTTP endpoint and uses `/v1/systemone`. It records each input, expected answer, full returned distribution, latency, errors and deterministic scorers in MLflow. Evaluate both selected datasets in the same run, or use `--dataset when2call` or `--dataset evalsafe`. Score-type decisions are rounded to the nearest rubric level. Each question is sent independently. The fixed subsets use different fixtures and label definitions from the earlier October benchmark.
 
-The client does not rent GPU resources or enforce billing. A provider-side campaign controller and an independent external watchdog must enforce the authorized $1 per-model ceiling, including startup, storage, transfers and retries, before paid runs.
+Imported MLflow traces replay the saved model responses so they can be inspected in the UI; the actual request latency is the `elapsed_ms` field, not the replay trace duration. The evaluation client does not rent GPU resources or enforce billing. A provider-side campaign controller and an independent external watchdog must enforce the authorized $1 per-model ceiling, including startup, storage, transfers and retries, before paid runs.

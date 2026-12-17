@@ -17,7 +17,7 @@ import run_vast_campaign as lease
 import run_vast_onstart as transport
 
 CONFIGS = ("nemotron", "tev", "d1", "mammoth")
-REVISION = "f057b6657500114133a7b4d4cd41d3f17641f8aa"
+REVISION = "5c68f465abcb82d1358a751c2016165018caba10"
 
 
 def watchdog(run):

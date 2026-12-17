@@ -2,7 +2,7 @@
 
 This repository contains deployment guides and benchmark results for NVIDIA Nemotron 3.5 Decision 8B, Base Labs Mammoth 27B, Together Tev1-4B, and LiquidAI d1-3B. It also contains an MLflow evaluation for selected When2Call and EvalSafe O*NET questions.
 
-The [benchmark comparison](docs/comparison.md) summarizes the completed runs. The [MLflow report](benchmarks/mlflow-decision-eval/report.md) combines the historical results with slots for the new evaluations. **The When2Call and EvalSafe model runs are pending.**
+The [benchmark comparison](docs/comparison.md) summarizes the completed runs. The [MLflow report](benchmarks/mlflow-decision-eval/report.md) combines the historical results with slots for the new evaluations. **Nemotron, Tev, and d1 completed the new subsets.**
 
 ## Read the documentation
 
